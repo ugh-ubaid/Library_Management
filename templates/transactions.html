@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Transactions</h2>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#issueBookModal">Issue Book</button>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Book</th>
+            <th>Borrower</th>
+            <th>Issue Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for txn in transactions %}
+        <tr>
+            <td>{{ txn.transaction_id }}</td>
+            <td>{{ txn.book_title }}</td>
+            <td>{{ txn.borrower_name }}</td>
+            <td>{{ txn.issue_date }}</td>
+            <td>{{ txn.return_date or '-' }}</td>
+            <td>{{ txn.status }}</td>
+            <td>
+                {% if txn.status == 'Issued' %}
+                <a href="/return_book/{{ txn.transaction_id }}" class="btn btn-success btn-sm">Return</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Issue Book Modal -->
+<div class="modal fade" id="issueBookModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="POST" action="/issue_book" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Issue Book</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <select name="book_id" class="form-control mb-2" required>
+          <option value="">Select Book</option>
+          {% for book in books %}
+          <option value="{{ book.book_id }}">{{ book.title }} ({{ book.quantity }} left)</option>
+          {% endfor %}
+        </select>
+        <select name="borrower_id" class="form-control mb-2" required>
+          <option value="">Select Borrower</option>
+          {% for borrower in borrowers %}
+          <option value="{{ borrower.borrower_id }}">{{ borrower.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Issue Book</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

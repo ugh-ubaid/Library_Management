@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Books</h2>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addBookModal">Add Book</button>
+<table class="table table-striped">
+    <thead>
+        <tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Qty</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.book_id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.isbn }}</td>
+            <td>{{ book.quantity }}</td>
+            <td>
+                <a href="/edit_book/{{ book.book_id }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/delete_book/{{ book.book_id }}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Add Book Modal -->
+<div class="modal fade" id="addBookModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="POST" action="/add_book" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add Book</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" name="title" placeholder="Title" class="form-control mb-2" required>
+        <input type="text" name="author" placeholder="Author" class="form-control mb-2">
+        <input type="text" name="isbn" placeholder="ISBN" class="form-control mb-2">
+        <input type="number" name="quantity" placeholder="Quantity" class="form-control" required>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Add Book</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

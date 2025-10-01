@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Borrowers</h2>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addBorrowerModal">Add Borrower</button>
+<table class="table table-striped">
+    <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for borrower in borrowers %}
+        <tr>
+            <td>{{ borrower.borrower_id }}</td>
+            <td>{{ borrower.name }}</td>
+            <td>{{ borrower.email }}</td>
+            <td>{{ borrower.contact }}</td>
+            <td>
+                <a href="/edit_borrower/{{ borrower.borrower_id }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/delete_borrower/{{ borrower.borrower_id }}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Add Borrower Modal -->
+<div class="modal fade" id="addBorrowerModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="POST" action="/add_borrower" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add Borrower</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" name="name" placeholder="Name" class="form-control mb-2" required>
+        <input type="email" name="email" placeholder="Email" class="form-control mb-2">
+        <input type="text" name="contact" placeholder="Contact" class="form-control mb-2">
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Add Borrower</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
